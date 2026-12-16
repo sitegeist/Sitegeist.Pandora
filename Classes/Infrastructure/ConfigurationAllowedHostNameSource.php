@@ -25,6 +25,7 @@ class ConfigurationAllowedHostNameSource implements AllowedHostNameSourceInterfa
     {
         $allowedHosts = [];
         foreach ($this->allowedHosts ?? [] as $host) {
+            /** @phpstan-ignore function.alreadyNarrowedType (Annotations can be wrong, especially for configuration) */
             if (is_string($host) && trim($host) !== '') {
                 $allowedHosts[] = trim($host);
             }
