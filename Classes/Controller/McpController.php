@@ -9,7 +9,6 @@ use Mcp\Server\Transport\Http\Middleware\CorsMiddleware;
 use Mcp\Server\Transport\Http\Middleware\DnsRebindingProtectionMiddleware;
 use Mcp\Server\Transport\Http\Middleware\ProtocolVersionMiddleware;
 use Mcp\Server\Transport\StreamableHttpTransport;
-use Neos\Flow\Annotations as Flow;
 use Neos\Flow\Mvc\ActionRequest;
 use Neos\Flow\Mvc\ActionResponse;
 use Neos\Flow\Mvc\Controller\ControllerInterface;
@@ -64,7 +63,7 @@ class McpController implements ControllerInterface
         $allowedHosts = $this->allowedHostNameProvider->resolveAllowedHostNames();
         $middleware = [new CorsMiddleware()];
         if ($allowedHosts !== []) {
-            $middleware[] = new DnsRebindingProtectionMiddleware($allowedHosts);
+            $middleware[] = new DnsRebindingProtectionMiddleware(array_values($allowedHosts));
         }
         $middleware[] = new ProtocolVersionMiddleware();
 

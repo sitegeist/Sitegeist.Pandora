@@ -1,9 +1,14 @@
 .ddev
 .idea
+.php-cs-fixer.cache
 
 bin
 Build
 Configuration/Development
+Configuration/Production
+Configuration/Testing
+Configuration/Settings.yaml.example
+Configuration/README
 Data
 Packages
 Web

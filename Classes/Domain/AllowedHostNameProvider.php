@@ -32,7 +32,6 @@ class AllowedHostNameProvider
             $allowedHostNameSource = $this->objectManager->get($allowedHostNameSourceName);
             $allowedHostNames = array_merge($allowedHostNames, $allowedHostNameSource->getHostNames());
         }
-
         return $allowedHostNames;
     }
 }
